@@ -1,0 +1,860 @@
+{
+  "generated_at": "2026-12-23T12:58:07+00:00",
+  "project": "智能数据分析与用户流失预测系统（MSSQL 版）",
+  "version": "1.0.0",
+  "rows": 5000,
+  "churned_users": 1140,
+  "churn_rate": 0.228,
+  "feature_count_raw": 44,
+  "numeric_feature_count": 39,
+  "categorical_feature_count": 5,
+  "missing": {
+    "numeric_cells": 0,
+    "categorical_as_unknown": 97
+  },
+  "duplicate_user_ids": 0,
+  "numeric_overview": {
+    "age": {
+      "label": "年龄",
+      "missing": 0,
+      "mean": 34.288,
+      "std": 8.646,
+      "min": 18.0,
+      "p25": 28.0,
+      "median": 34.0,
+      "p75": 40.0,
+      "max": 64.0
+    },
+    "tenure_days": {
+      "label": "注册天数",
+      "missing": 0,
+      "mean": 351.6706,
+      "std": 143.1732,
+      "min": 36.0,
+      "p25": 243.0,
+      "median": 345.0,
+      "p75": 457.0,
+      "max": 716.0
+    },
+    "recency_days": {
+      "label": "最近活跃间隔(天)",
+      "missing": 0,
+      "mean": 57.8002,
+      "std": 88.2353,
+      "min": 0.0,
+      "p25": 8.0,
+      "median": 23.0,
+      "p75": 60.0,
+      "max": 594.0
+    },
+    "frequency": {
+      "label": "购买次数",
+      "missing": 0,
+      "mean": 0.7032,
+      "std": 1.0283,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 1.0,
+      "max": 15.0
+    },
+    "monetary": {
+      "label": "累计消费金额",
+      "missing": 0,
+      "mean": 236.6739,
+      "std": 451.9463,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 302.855,
+      "max": 6265.4
+    },
+    "total_events": {
+      "label": "总行为事件数",
+      "missing": 0,
+      "mean": 8.4736,
+      "std": 4.8845,
+      "min": 3.0,
+      "p25": 5.0,
+      "median": 7.0,
+      "p75": 11.0,
+      "max": 56.0
+    },
+    "total_sessions": {
+      "label": "总会话数",
+      "missing": 0,
+      "mean": 8.456,
+      "std": 4.8696,
+      "min": 2.0,
+      "p25": 5.0,
+      "median": 7.0,
+      "p75": 11.0,
+      "max": 55.0
+    },
+    "active_days": {
+      "label": "活跃天数",
+      "missing": 0,
+      "mean": 8.1718,
+      "std": 4.6516,
+      "min": 1.0,
+      "p25": 5.0,
+      "median": 7.0,
+      "p75": 11.0,
+      "max": 45.0
+    },
+    "distinct_categories": {
+      "label": "购买品类数",
+      "missing": 0,
+      "mean": 3.8752,
+      "std": 1.3465,
+      "min": 1.0,
+      "p25": 3.0,
+      "median": 4.0,
+      "p75": 5.0,
+      "max": 8.0
+    },
+    "total_quantity": {
+      "label": "累计购买件数",
+      "missing": 0,
+      "mean": 0.9378,
+      "std": 1.4436,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 1.0,
+      "max": 19.0
+    },
+    "view_cnt": {
+      "label": "浏览次数",
+      "missing": 0,
+      "mean": 3.3,
+      "std": 2.1579,
+      "min": 0.0,
+      "p25": 2.0,
+      "median": 3.0,
+      "p75": 4.0,
+      "max": 17.0
+    },
+    "search_cnt": {
+      "label": "搜索次数",
+      "missing": 0,
+      "mean": 1.1328,
+      "std": 1.1689,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 1.0,
+      "p75": 2.0,
+      "max": 9.0
+    },
+    "cart_add_cnt": {
+      "label": "加购次数",
+      "missing": 0,
+      "mean": 1.8654,
+      "std": 1.8238,
+      "min": 0.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 3.0,
+      "max": 23.0
+    },
+    "favorite_cnt": {
+      "label": "收藏次数",
+      "missing": 0,
+      "mean": 0.6754,
+      "std": 0.8767,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 1.0,
+      "max": 8.0
+    },
+    "coupon_click_cnt": {
+      "label": "领券次数",
+      "missing": 0,
+      "mean": 0.5452,
+      "std": 0.7687,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 1.0,
+      "max": 6.0
+    },
+    "support_ticket_cnt": {
+      "label": "客服工单数",
+      "missing": 0,
+      "mean": 0.2516,
+      "std": 0.4999,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 3.0
+    },
+    "events_30d": {
+      "label": "近30天行为数",
+      "missing": 0,
+      "mean": 1.1354,
+      "std": 1.4391,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 1.0,
+      "p75": 2.0,
+      "max": 19.0
+    },
+    "events_7d": {
+      "label": "近7天行为数",
+      "missing": 0,
+      "mean": 0.2596,
+      "std": 0.567,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 6.0
+    },
+    "purchases_30d": {
+      "label": "近30天购买次数",
+      "missing": 0,
+      "mean": 0.1188,
+      "std": 0.3548,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 4.0
+    },
+    "monetary_30d": {
+      "label": "近30天消费金额",
+      "missing": 0,
+      "mean": 43.3442,
+      "std": 179.809,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 4477.8
+    },
+    "avg_order_value": {
+      "label": "平均客单价",
+      "missing": 0,
+      "mean": 149.7477,
+      "std": 255.0106,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 230.0775,
+      "max": 4477.8
+    },
+    "avg_quantity": {
+      "label": "平均购买件数",
+      "missing": 0,
+      "mean": 0.6033,
+      "std": 0.7551,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 1.0,
+      "max": 3.0
+    },
+    "cart_abandon_rate": {
+      "label": "加购未购买率",
+      "missing": 0,
+      "mean": 0.5031,
+      "std": 0.4208,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.5,
+      "p75": 1.0,
+      "max": 1.0
+    },
+    "view_to_cart_rate": {
+      "label": "浏览加购转化率",
+      "missing": 0,
+      "mean": 0.6582,
+      "std": 0.8174,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.5,
+      "p75": 1.0,
+      "max": 15.0
+    },
+    "cart_to_purchase_rate": {
+      "label": "加购下单转化率",
+      "missing": 0,
+      "mean": 0.2787,
+      "std": 0.3579,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.5,
+      "max": 1.0
+    },
+    "avg_events_per_active_day": {
+      "label": "活跃日均行为数",
+      "missing": 0,
+      "mean": 1.0445,
+      "std": 0.1644,
+      "min": 1.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "max": 6.5
+    },
+    "avg_events_per_session": {
+      "label": "单会话平均行为数",
+      "missing": 0,
+      "mean": 1.0023,
+      "std": 0.0227,
+      "min": 1.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "max": 1.67
+    },
+    "mobile_share": {
+      "label": "移动端行为占比",
+      "missing": 0,
+      "mean": 0.5882,
+      "std": 0.4355,
+      "min": 0.0,
+      "p25": 0.087,
+      "median": 0.8571,
+      "p75": 1.0,
+      "max": 1.0
+    },
+    "weekend_share": {
+      "label": "周末行为占比",
+      "missing": 0,
+      "mean": 0.2848,
+      "std": 0.1819,
+      "min": 0.0,
+      "p25": 0.1667,
+      "median": 0.2857,
+      "p75": 0.3889,
+      "max": 1.0
+    },
+    "events_per_month": {
+      "label": "月均行为数",
+      "missing": 0,
+      "mean": 0.8308,
+      "std": 0.5893,
+      "min": 0.13,
+      "p25": 0.45,
+      "median": 0.68,
+      "p75": 1.03,
+      "max": 8.03
+    },
+    "spend_per_month": {
+      "label": "月均消费金额",
+      "missing": 0,
+      "mean": 22.8586,
+      "std": 49.6156,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 26.3775,
+      "max": 778.8
+    },
+    "recency_ratio": {
+      "label": "最近间隔/注册天数",
+      "missing": 0,
+      "mean": 0.1823,
+      "std": 0.2447,
+      "min": 0.0,
+      "p25": 0.0247,
+      "median": 0.071,
+      "p75": 0.218,
+      "max": 0.9963
+    },
+    "recent_activity_ratio": {
+      "label": "近30天行为占比",
+      "missing": 0,
+      "mean": 0.1384,
+      "std": 0.1718,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0909,
+      "p75": 0.2222,
+      "max": 1.0
+    },
+    "days_since_last_purchase": {
+      "label": "距上次购买天数",
+      "missing": 0,
+      "mean": 594.7524,
+      "std": 450.7013,
+      "min": 0.0,
+      "p25": 85.0,
+      "median": 999.0,
+      "p75": 999.0,
+      "max": 999.0
+    },
+    "has_support": {
+      "label": "是否有客服工单",
+      "missing": 0,
+      "mean": 0.2232,
+      "std": 0.4164,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 1.0
+    },
+    "is_new_user": {
+      "label": "是否新用户",
+      "missing": 0,
+      "mean": 0.0198,
+      "std": 0.1393,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 1.0
+    },
+    "r_score": {
+      "label": "R 最近活跃得分",
+      "missing": 0,
+      "mean": 3.0,
+      "std": 1.4144,
+      "min": 1.0,
+      "p25": 2.0,
+      "median": 3.0,
+      "p75": 4.0,
+      "max": 5.0
+    },
+    "f_score": {
+      "label": "F 购买频次得分",
+      "missing": 0,
+      "mean": 3.0,
+      "std": 1.4144,
+      "min": 1.0,
+      "p25": 2.0,
+      "median": 3.0,
+      "p75": 4.0,
+      "max": 5.0
+    },
+    "m_score": {
+      "label": "M 消费金额得分",
+      "missing": 0,
+      "mean": 3.0,
+      "std": 1.4144,
+      "min": 1.0,
+      "p25": 2.0,
+      "median": 3.0,
+      "p75": 4.0,
+      "max": 5.0
+    }
+  },
+  "churn_by_channel": [
+    {
+      "group": "自然搜索",
+      "users": 1282,
+      "churned_users": 241,
+      "churn_rate": 0.188,
+      "avg_monetary": 232.32,
+      "avg_recency_days": 54.27
+    },
+    {
+      "group": "付费搜索",
+      "users": 854,
+      "churned_users": 212,
+      "churn_rate": 0.2482,
+      "avg_monetary": 229.96,
+      "avg_recency_days": 61.33
+    },
+    {
+      "group": "社交媒体",
+      "users": 795,
+      "churned_users": 182,
+      "churn_rate": 0.2289,
+      "avg_monetary": 219.01,
+      "avg_recency_days": 62.85
+    },
+    {
+      "group": "内容社区",
+      "users": 610,
+      "churned_users": 131,
+      "churn_rate": 0.2148,
+      "avg_monetary": 240.49,
+      "avg_recency_days": 54.76
+    },
+    {
+      "group": "直播带货",
+      "users": 514,
+      "churned_users": 117,
+      "churn_rate": 0.2276,
+      "avg_monetary": 284.76,
+      "avg_recency_days": 55.34
+    },
+    {
+      "group": "邮件营销",
+      "users": 428,
+      "churned_users": 114,
+      "churn_rate": 0.2664,
+      "avg_monetary": 221.23,
+      "avg_recency_days": 64.82
+    },
+    {
+      "group": "线下地推",
+      "users": 311,
+      "churned_users": 86,
+      "churn_rate": 0.2765,
+      "avg_monetary": 225.73,
+      "avg_recency_days": 52.18
+    },
+    {
+      "group": "联盟推广",
+      "users": 206,
+      "churned_users": 57,
+      "churn_rate": 0.2767,
+      "avg_monetary": 277.11,
+      "avg_recency_days": 54.73
+    }
+  ],
+  "churn_by_membership_tier": [
+    {
+      "group": "普通会员",
+      "users": 2303,
+      "churned_users": 647,
+      "churn_rate": 0.2809,
+      "avg_monetary": 144.42,
+      "avg_recency_days": 61.35
+    },
+    {
+      "group": "银卡会员",
+      "users": 1387,
+      "churned_users": 321,
+      "churn_rate": 0.2314,
+      "avg_monetary": 215.1,
+      "avg_recency_days": 60.72
+    },
+    {
+      "group": "金卡会员",
+      "users": 902,
+      "churned_users": 140,
+      "churn_rate": 0.1552,
+      "avg_monetary": 339.31,
+      "avg_recency_days": 48.7
+    },
+    {
+      "group": "黑金会员",
+      "users": 408,
+      "churned_users": 32,
+      "churn_rate": 0.0784,
+      "avg_monetary": 603.84,
+      "avg_recency_days": 47.93
+    }
+  ],
+  "churn_by_rfm_segment": [
+    {
+      "group": "新晋潜力客户",
+      "users": 1207,
+      "churned_users": 450,
+      "churn_rate": 0.3728,
+      "avg_monetary": 0.0,
+      "avg_recency_days": 103.86
+    },
+    {
+      "group": "一般保持客户",
+      "users": 1000,
+      "churned_users": 157,
+      "churn_rate": 0.157,
+      "avg_monetary": 264.88,
+      "avg_recency_days": 23.23
+    },
+    {
+      "group": "重要挽留客户",
+      "users": 999,
+      "churned_users": 78,
+      "churn_rate": 0.0781,
+      "avg_monetary": 646.77,
+      "avg_recency_days": 6.28
+    },
+    {
+      "group": "流失预警客户",
+      "users": 515,
+      "churned_users": 102,
+      "churn_rate": 0.1981,
+      "avg_monetary": 16.75,
+      "avg_recency_days": 10.19
+    },
+    {
+      "group": "活跃价值客户",
+      "users": 436,
+      "churned_users": 177,
+      "churn_rate": 0.406,
+      "avg_monetary": 185.51,
+      "avg_recency_days": 206.58
+    },
+    {
+      "group": "高价值沉睡客户",
+      "users": 366,
+      "churned_users": 77,
+      "churn_rate": 0.2104,
+      "avg_monetary": 0.0,
+      "avg_recency_days": 4.39
+    },
+    {
+      "group": "重要价值客户",
+      "users": 357,
+      "churned_users": 73,
+      "churn_rate": 0.2045,
+      "avg_monetary": 512.2,
+      "avg_recency_days": 104.08
+    },
+    {
+      "group": "低价值流失客户",
+      "users": 120,
+      "churned_users": 26,
+      "churn_rate": 0.2167,
+      "avg_monetary": 0.0,
+      "avg_recency_days": 0.45
+    }
+  ],
+  "churn_by_gender": [
+    {
+      "group": "女",
+      "users": 2547,
+      "churned_users": 609,
+      "churn_rate": 0.2391,
+      "avg_monetary": 238.85,
+      "avg_recency_days": 59.92
+    },
+    {
+      "group": "男",
+      "users": 2356,
+      "churned_users": 510,
+      "churn_rate": 0.2165,
+      "avg_monetary": 233.65,
+      "avg_recency_days": 55.91
+    },
+    {
+      "group": "未知",
+      "users": 97,
+      "churned_users": 21,
+      "churn_rate": 0.2165,
+      "avg_monetary": 253.03,
+      "avg_recency_days": 48.06
+    }
+  ],
+  "churn_by_city": [
+    {
+      "group": "上海",
+      "users": 628,
+      "churned_users": 124,
+      "churn_rate": 0.1975,
+      "avg_monetary": 237.96,
+      "avg_recency_days": 60.28
+    },
+    {
+      "group": "北京",
+      "users": 571,
+      "churned_users": 143,
+      "churn_rate": 0.2504,
+      "avg_monetary": 234.0,
+      "avg_recency_days": 56.03
+    },
+    {
+      "group": "深圳",
+      "users": 432,
+      "churned_users": 96,
+      "churn_rate": 0.2222,
+      "avg_monetary": 221.46,
+      "avg_recency_days": 54.49
+    },
+    {
+      "group": "广州",
+      "users": 417,
+      "churned_users": 94,
+      "churn_rate": 0.2254,
+      "avg_monetary": 226.86,
+      "avg_recency_days": 48.01
+    },
+    {
+      "group": "杭州",
+      "users": 361,
+      "churned_users": 89,
+      "churn_rate": 0.2465,
+      "avg_monetary": 221.56,
+      "avg_recency_days": 58.67
+    },
+    {
+      "group": "成都",
+      "users": 339,
+      "churned_users": 75,
+      "churn_rate": 0.2212,
+      "avg_monetary": 275.51,
+      "avg_recency_days": 60.11
+    },
+    {
+      "group": "重庆",
+      "users": 275,
+      "churned_users": 61,
+      "churn_rate": 0.2218,
+      "avg_monetary": 222.16,
+      "avg_recency_days": 54.35
+    },
+    {
+      "group": "武汉",
+      "users": 257,
+      "churned_users": 59,
+      "churn_rate": 0.2296,
+      "avg_monetary": 245.01,
+      "avg_recency_days": 60.12
+    },
+    {
+      "group": "西安",
+      "users": 215,
+      "churned_users": 51,
+      "churn_rate": 0.2372,
+      "avg_monetary": 250.22,
+      "avg_recency_days": 57.26
+    },
+    {
+      "group": "苏州",
+      "users": 213,
+      "churned_users": 59,
+      "churn_rate": 0.277,
+      "avg_monetary": 231.88,
+      "avg_recency_days": 60.11
+    },
+    {
+      "group": "南京",
+      "users": 211,
+      "churned_users": 45,
+      "churn_rate": 0.2133,
+      "avg_monetary": 188.12,
+      "avg_recency_days": 57.99
+    },
+    {
+      "group": "天津",
+      "users": 167,
+      "churned_users": 38,
+      "churn_rate": 0.2275,
+      "avg_monetary": 268.44,
+      "avg_recency_days": 51.63
+    },
+    {
+      "group": "长沙",
+      "users": 147,
+      "churned_users": 33,
+      "churn_rate": 0.2245,
+      "avg_monetary": 254.96,
+      "avg_recency_days": 53.03
+    },
+    {
+      "group": "青岛",
+      "users": 132,
+      "churned_users": 26,
+      "churn_rate": 0.197,
+      "avg_monetary": 336.3,
+      "avg_recency_days": 63.43
+    },
+    {
+      "group": "郑州",
+      "users": 122,
+      "churned_users": 26,
+      "churn_rate": 0.2131,
+      "avg_monetary": 219.75,
+      "avg_recency_days": 52.89
+    },
+    {
+      "group": "合肥",
+      "users": 114,
+      "churned_users": 19,
+      "churn_rate": 0.1667,
+      "avg_monetary": 332.18,
+      "avg_recency_days": 63.1
+    },
+    {
+      "group": "宁波",
+      "users": 114,
+      "churned_users": 24,
+      "churn_rate": 0.2105,
+      "avg_monetary": 232.72,
+      "avg_recency_days": 64.18
+    },
+    {
+      "group": "厦门",
+      "users": 111,
+      "churned_users": 31,
+      "churn_rate": 0.2793,
+      "avg_monetary": 226.52,
+      "avg_recency_days": 77.14
+    },
+    {
+      "group": "佛山",
+      "users": 91,
+      "churned_users": 26,
+      "churn_rate": 0.2857,
+      "avg_monetary": 116.73,
+      "avg_recency_days": 61.42
+    },
+    {
+      "group": "昆明",
+      "users": 83,
+      "churned_users": 21,
+      "churn_rate": 0.253,
+      "avg_monetary": 193.34,
+      "avg_recency_days": 76.92
+    }
+  ],
+  "event_type_summary": [
+    {
+      "event_type": "view",
+      "events": 16500,
+      "users": 4737,
+      "gmv": 0.0,
+      "event_label": "浏览商品"
+    },
+    {
+      "event_type": "add_to_cart",
+      "events": 9327,
+      "users": 3909,
+      "gmv": 0.0,
+      "event_label": "加入购物车"
+    },
+    {
+      "event_type": "search",
+      "events": 5664,
+      "users": 3239,
+      "gmv": 0.0,
+      "event_label": "搜索"
+    },
+    {
+      "event_type": "purchase",
+      "events": 3516,
+      "users": 2256,
+      "gmv": 1183369.4,
+      "event_label": "下单购买"
+    },
+    {
+      "event_type": "favorite",
+      "events": 3377,
+      "users": 2355,
+      "gmv": 0.0,
+      "event_label": "收藏"
+    },
+    {
+      "event_type": "coupon_click",
+      "events": 2726,
+      "users": 2064,
+      "gmv": 0.0,
+      "event_label": "领券/点击优惠"
+    },
+    {
+      "event_type": "support_ticket",
+      "events": 1258,
+      "users": 1116,
+      "gmv": 0.0,
+      "event_label": "提交客服工单"
+    }
+  ],
+  "event_type_totals": {
+    "events": 42368,
+    "top_event_types": [
+      "view",
+      "add_to_cart",
+      "search"
+    ]
+  }
+}

@@ -1,0 +1,669 @@
+{
+  "generated_at": "2026-12-23T12:58:12+00:00",
+  "project": "智能数据分析与用户流失预测系统（MSSQL 版）",
+  "version": "1.0.0",
+  "dataset": {
+    "source_view": "dbo.vw_user_rfm_features",
+    "rows": 5000,
+    "churned_users": 1140,
+    "retained_users": 3860,
+    "churn_rate": 0.228,
+    "n_features_raw": 44,
+    "n_features_numeric": 39,
+    "n_features_categorical": 5,
+    "n_features_transformed": 82,
+    "excluded_columns": [
+      "user_id",
+      "signup_date",
+      "churn_label",
+      "snapshot_ts",
+      "last_event_time",
+      "last_purchase_time"
+    ]
+  },
+  "validation": {
+    "method": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "decision_threshold": 0.5,
+    "selection_metric": "roc_auc",
+    "metric_keys": [
+      "roc_auc",
+      "pr_auc",
+      "f1",
+      "precision",
+      "recall"
+    ]
+  },
+  "hypothesis_tests": [
+    {
+      "id": "welch_ttest_recency_days",
+      "method": "Welch's t-test（异方差双样本 t 检验）",
+      "feature": "recency_days",
+      "feature_label": "最近活跃间隔(天)",
+      "null_hypothesis": "流失组与非流失组的最近活跃间隔均值相同",
+      "alpha": 0.05,
+      "group_churned": {
+        "n": 1140,
+        "mean": 104.0816
+      },
+      "group_retained": {
+        "n": 3860,
+        "mean": 44.1316
+      },
+      "mean_difference": 59.95,
+      "statistic": 16.535119,
+      "p_value": 2.75633e-56,
+      "significant": true,
+      "conclusion": "p=2.756e-56 < 0.05，拒绝原假设：流失组该指标均值高于非流失组。"
+    },
+    {
+      "id": "welch_ttest_frequency",
+      "method": "Welch's t-test（异方差双样本 t 检验）",
+      "feature": "frequency",
+      "feature_label": "购买次数",
+      "null_hypothesis": "流失组与非流失组的历史购买次数均值相同",
+      "alpha": 0.05,
+      "group_churned": {
+        "n": 1140,
+        "mean": 0.3737
+      },
+      "group_retained": {
+        "n": 3860,
+        "mean": 0.8005
+      },
+      "mean_difference": -0.4268,
+      "statistic": -15.41763,
+      "p_value": 1.61116e-51,
+      "significant": true,
+      "conclusion": "p=1.611e-51 < 0.05，拒绝原假设：流失组该指标均值低于非流失组。"
+    },
+    {
+      "id": "welch_ttest_monetary",
+      "method": "Welch's t-test（异方差双样本 t 检验）",
+      "feature": "monetary",
+      "feature_label": "累计消费金额",
+      "null_hypothesis": "流失组与非流失组的累计消费金额均值相同",
+      "alpha": 0.05,
+      "group_churned": {
+        "n": 1140,
+        "mean": 117.1122
+      },
+      "group_retained": {
+        "n": 3860,
+        "mean": 271.9848
+      },
+      "mean_difference": -154.8727,
+      "statistic": -12.964134,
+      "p_value": 2.04704e-37,
+      "significant": true,
+      "conclusion": "p=2.047e-37 < 0.05，拒绝原假设：流失组该指标均值低于非流失组。"
+    },
+    {
+      "id": "chi2_membership_tier_churn",
+      "method": "卡方独立性检验（Chi-square test of independence）",
+      "feature": "membership_tier",
+      "feature_label": "会员等级",
+      "null_hypothesis": "会员等级与是否流失相互独立",
+      "alpha": 0.05,
+      "degrees_of_freedom": 3,
+      "statistic": 115.766038,
+      "p_value": 6.29737e-25,
+      "cramers_v": 0.1522,
+      "min_expected_frequency": 93.024,
+      "significant": true,
+      "conclusion": "p=6.297e-25 < 0.05，会员等级与流失显著相关。"
+    }
+  ],
+  "models": {
+    "logistic_regression": {
+      "display_name": "Logistic Regression",
+      "explainer_kind": "linear",
+      "metrics": {
+        "roc_auc": {
+          "mean": 0.728782,
+          "std": 0.019198,
+          "values": [
+            0.749642,
+            0.72982,
+            0.742819,
+            0.720696,
+            0.700931
+          ]
+        },
+        "pr_auc": {
+          "mean": 0.446102,
+          "std": 0.019983,
+          "values": [
+            0.453337,
+            0.457189,
+            0.469547,
+            0.425369,
+            0.425068
+          ]
+        },
+        "f1": {
+          "mean": 0.292868,
+          "std": 0.021944,
+          "values": [
+            0.278317,
+            0.301639,
+            0.322785,
+            0.29582,
+            0.265781
+          ]
+        },
+        "precision": {
+          "mean": 0.561995,
+          "std": 0.026404,
+          "values": [
+            0.530864,
+            0.597403,
+            0.579545,
+            0.554217,
+            0.547945
+          ]
+        },
+        "recall": {
+          "mean": 0.198245,
+          "std": 0.017923,
+          "values": [
+            0.188596,
+            0.201754,
+            0.223684,
+            0.201754,
+            0.175439
+          ]
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.749642,
+            "pr_auc": 0.453337,
+            "f1": 0.278317,
+            "precision": 0.530864,
+            "recall": 0.188596
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.72982,
+            "pr_auc": 0.457189,
+            "f1": 0.301639,
+            "precision": 0.597403,
+            "recall": 0.201754
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.742819,
+            "pr_auc": 0.469547,
+            "f1": 0.322785,
+            "precision": 0.579545,
+            "recall": 0.223684
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.720696,
+            "pr_auc": 0.425369,
+            "f1": 0.29582,
+            "precision": 0.554217,
+            "recall": 0.201754
+          }
+        },
+        {
+          "fold": 5,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.700931,
+            "pr_auc": 0.425068,
+            "f1": 0.265781,
+            "precision": 0.547945,
+            "recall": 0.175439
+          }
+        }
+      ],
+      "elapsed_seconds": 0.28
+    },
+    "random_forest": {
+      "display_name": "Random Forest",
+      "explainer_kind": "tree",
+      "metrics": {
+        "roc_auc": {
+          "mean": 0.720165,
+          "std": 0.014613,
+          "values": [
+            0.727803,
+            0.72494,
+            0.735041,
+            0.715992,
+            0.69705
+          ]
+        },
+        "pr_auc": {
+          "mean": 0.446577,
+          "std": 0.012274,
+          "values": [
+            0.436875,
+            0.444538,
+            0.463276,
+            0.454423,
+            0.433773
+          ]
+        },
+        "f1": {
+          "mean": 0.313455,
+          "std": 0.036651,
+          "values": [
+            0.303226,
+            0.337662,
+            0.327044,
+            0.345048,
+            0.254296
+          ]
+        },
+        "precision": {
+          "mean": 0.604709,
+          "std": 0.035389,
+          "values": [
+            0.573171,
+            0.65,
+            0.577778,
+            0.635294,
+            0.587302
+          ]
+        },
+        "recall": {
+          "mean": 0.212281,
+          "std": 0.030164,
+          "values": [
+            0.20614,
+            0.22807,
+            0.22807,
+            0.236842,
+            0.162281
+          ]
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.727803,
+            "pr_auc": 0.436875,
+            "f1": 0.303226,
+            "precision": 0.573171,
+            "recall": 0.20614
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.72494,
+            "pr_auc": 0.444538,
+            "f1": 0.337662,
+            "precision": 0.65,
+            "recall": 0.22807
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.735041,
+            "pr_auc": 0.463276,
+            "f1": 0.327044,
+            "precision": 0.577778,
+            "recall": 0.22807
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.715992,
+            "pr_auc": 0.454423,
+            "f1": 0.345048,
+            "precision": 0.635294,
+            "recall": 0.236842
+          }
+        },
+        {
+          "fold": 5,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.69705,
+            "pr_auc": 0.433773,
+            "f1": 0.254296,
+            "precision": 0.587302,
+            "recall": 0.162281
+          }
+        }
+      ],
+      "elapsed_seconds": 1.58
+    },
+    "lightgbm": {
+      "display_name": "LightGBM",
+      "explainer_kind": "tree",
+      "metrics": {
+        "roc_auc": {
+          "mean": 0.698202,
+          "std": 0.01506,
+          "values": [
+            0.700823,
+            0.692448,
+            0.716213,
+            0.705464,
+            0.676064
+          ]
+        },
+        "pr_auc": {
+          "mean": 0.406741,
+          "std": 0.016756,
+          "values": [
+            0.411175,
+            0.394731,
+            0.431267,
+            0.408611,
+            0.387923
+          ]
+        },
+        "f1": {
+          "mean": 0.309504,
+          "std": 0.026248,
+          "values": [
+            0.33033,
+            0.302469,
+            0.329341,
+            0.318318,
+            0.267062
+          ]
+        },
+        "precision": {
+          "mean": 0.49414,
+          "std": 0.04604,
+          "values": [
+            0.52381,
+            0.510417,
+            0.518868,
+            0.504762,
+            0.412844
+          ]
+        },
+        "recall": {
+          "mean": 0.225438,
+          "std": 0.019017,
+          "values": [
+            0.241228,
+            0.214912,
+            0.241228,
+            0.232456,
+            0.197368
+          ]
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.700823,
+            "pr_auc": 0.411175,
+            "f1": 0.33033,
+            "precision": 0.52381,
+            "recall": 0.241228
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.692448,
+            "pr_auc": 0.394731,
+            "f1": 0.302469,
+            "precision": 0.510417,
+            "recall": 0.214912
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.716213,
+            "pr_auc": 0.431267,
+            "f1": 0.329341,
+            "precision": 0.518868,
+            "recall": 0.241228
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.705464,
+            "pr_auc": 0.408611,
+            "f1": 0.318318,
+            "precision": 0.504762,
+            "recall": 0.232456
+          }
+        },
+        {
+          "fold": 5,
+          "n_train": 4000,
+          "n_valid": 1000,
+          "positive_rate_train": 0.228,
+          "positive_rate_valid": 0.228,
+          "metrics": {
+            "roc_auc": 0.676064,
+            "pr_auc": 0.387923,
+            "f1": 0.267062,
+            "precision": 0.412844,
+            "recall": 0.197368
+          }
+        }
+      ],
+      "elapsed_seconds": 1.31
+    }
+  },
+  "best_model": {
+    "key": "logistic_regression",
+    "display_name": "Logistic Regression",
+    "explainer_kind": "linear",
+    "selection_metric": "roc_auc",
+    "selection_value": 0.728782,
+    "metrics": {
+      "roc_auc": {
+        "mean": 0.728782,
+        "std": 0.019198
+      },
+      "pr_auc": {
+        "mean": 0.446102,
+        "std": 0.019983
+      },
+      "f1": {
+        "mean": 0.292868,
+        "std": 0.021944
+      },
+      "precision": {
+        "mean": 0.561995,
+        "std": 0.026404
+      },
+      "recall": {
+        "mean": 0.198245,
+        "std": 0.017923
+      }
+    },
+    "trained_at": "2026-12-23T12:58:11+00:00"
+  },
+  "artifacts": {
+    "model": "artifacts\\model.joblib",
+    "eda_summary": "artifacts\\eda_summary.json",
+    "metrics": "artifacts\\metrics.json",
+    "feature_importance": "artifacts\\feature_importance.json",
+    "shap_summary": "artifacts\\shap_summary.png",
+    "shap_beeswarm": "artifacts\\shap_beeswarm.png",
+    "shap_single_example": "artifacts\\shap_single_example.json"
+  },
+  "shap": {
+    "shap_summary": "artifacts\\shap_summary.png",
+    "shap_beeswarm": "artifacts\\shap_beeswarm.png",
+    "feature_importance": "artifacts\\feature_importance.json",
+    "shap_single_example": "artifacts\\shap_single_example.json",
+    "sample_size": 320,
+    "error": null
+  },
+  "shap_single_example": {
+    "generated_at": "2026-12-23T12:58:12+00:00",
+    "description": "在用于 SHAP 的分层样本（n=320）中预测流失概率最高的样本",
+    "user_id": 11801,
+    "predicted_probability": 0.797972,
+    "threshold": 0.5,
+    "risk_level": "high",
+    "risk_label_zh": "高风险",
+    "base_value": -1.469247,
+    "top_factors": [
+      {
+        "feature": "recency_days",
+        "label": "最近活跃间隔(天)",
+        "contribution": 1.029093,
+        "direction": "increases_risk",
+        "direction_label": "提升流失风险",
+        "raw_value": 422
+      },
+      {
+        "feature": "r_score",
+        "label": "R 最近活跃得分",
+        "contribution": 0.64175,
+        "direction": "increases_risk",
+        "direction_label": "提升流失风险",
+        "raw_value": 5
+      },
+      {
+        "feature": "has_support",
+        "label": "是否有客服工单",
+        "contribution": 0.522431,
+        "direction": "increases_risk",
+        "direction_label": "提升流失风险",
+        "raw_value": 1
+      },
+      {
+        "feature": "rfm_segment_活跃价值客户",
+        "label": "RFM 客群=活跃价值客户",
+        "contribution": -0.241854,
+        "direction": "decreases_risk",
+        "direction_label": "降低流失风险",
+        "raw_value": "活跃价值客户"
+      },
+      {
+        "feature": "days_since_last_purchase",
+        "label": "距上次购买天数",
+        "contribution": 0.221503,
+        "direction": "increases_risk",
+        "direction_label": "提升流失风险",
+        "raw_value": 999
+      }
+    ],
+    "raw_features": {
+      "age": 43,
+      "tenure_days": 493,
+      "recency_days": 422,
+      "frequency": 0,
+      "monetary": 0.0,
+      "total_events": 10,
+      "total_sessions": 10,
+      "active_days": 10,
+      "distinct_categories": 5,
+      "total_quantity": 0,
+      "view_cnt": 7,
+      "search_cnt": 0,
+      "cart_add_cnt": 1,
+      "favorite_cnt": 0,
+      "coupon_click_cnt": 1,
+      "support_ticket_cnt": 1,
+      "events_30d": 0,
+      "events_7d": 0,
+      "purchases_30d": 0,
+      "monetary_30d": 0.0,
+      "avg_order_value": 0.0,
+      "avg_quantity": 0.0,
+      "cart_abandon_rate": 1.0,
+      "view_to_cart_rate": 0.1429,
+      "cart_to_purchase_rate": 0.0,
+      "avg_events_per_active_day": 1.0,
+      "avg_events_per_session": 1.0,
+      "mobile_share": 0.2,
+      "weekend_share": 0.3,
+      "events_per_month": 0.61,
+      "spend_per_month": 0.0,
+      "recency_ratio": 0.856,
+      "recent_activity_ratio": 0.0,
+      "days_since_last_purchase": 999,
+      "has_support": 1,
+      "is_new_user": 0,
+      "r_score": 5,
+      "f_score": 3,
+      "m_score": 1,
+      "gender": "男",
+      "city": "西安",
+      "acquisition_channel": "内容社区",
+      "membership_tier": "普通会员",
+      "rfm_segment": "活跃价值客户"
+    }
+  },
+  "elapsed_seconds": 5.02
+}
